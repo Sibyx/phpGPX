@@ -91,9 +91,7 @@ class Segment implements Summarizable, StatsCalculator
 		$firstPoint = &$this->points[0];
 		$lastPoint = end($this->points);
 
-		$this->stats->startedAt = $firstPoint->time;
 		$this->stats->startedAtCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
-		$this->stats->finishedAt = $lastPoint->time;
 		$this->stats->finishedAtCoords = ["lat" => $lastPoint->latitude, "lng" => $lastPoint->longitude];
 		$this->stats->minAltitude = $firstPoint->elevation;
 		$this->stats->minAltitudeCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
@@ -106,6 +104,13 @@ class Segment implements Summarizable, StatsCalculator
 		$this->stats->realDistance = $calculator->getRealDistance();
 
 		for ($i = 0; $i < $count; $i++) {
+			if ($this->points[$i]->time !== null) {
+				if ($this->stats->startedAt === null) {
+					$this->stats->startedAt = $this->points[$i]->time;
+				}
+				$this->stats->finishedAt = $this->points[$i]->time;
+			}
+
 			if ($this->stats->maxAltitude < $this->points[$i]->elevation) {
 				$this->stats->maxAltitude = $this->points[$i]->elevation;
 				$this->stats->maxAltitudeCoords = ["lat" => $this->points[$i]->latitude, "lng" => $this->points[$i]->longitude];
