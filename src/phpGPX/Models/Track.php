@@ -114,15 +114,20 @@ class Track extends Collection
 		$lastSegment = end($this->segments);
 		$lastPoint = end(end($this->segments)->points);
 
-		$this->stats->startedAt = $firstPoint->time;
 		$this->stats->startedAtCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
-		$this->stats->finishedAt = $lastPoint->time;
 		$this->stats->finishedAtCoords = ["lat" => $lastPoint->latitude, "lng" => $lastPoint->longitude];
 		$this->stats->minAltitude = $firstPoint->elevation;
 		$this->stats->minAltitudeCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
 
 		for ($s = 0; $s < $segmentsCount; $s++) {
 			$this->segments[$s]->recalculateStats();
+
+			if ($this->stats->startedAt === null) {
+				$this->stats->startedAt = $this->segments[$s]->stats->startedAt;
+			}
+			if ($this->segments[$s]->stats->finishedAt !== null) {
+				$this->stats->finishedAt = $this->segments[$s]->stats->finishedAt;
+			}
 
 			$this->stats->cumulativeElevationGain += $this->segments[$s]->stats->cumulativeElevationGain;
 			$this->stats->cumulativeElevationLoss += $this->segments[$s]->stats->cumulativeElevationLoss;

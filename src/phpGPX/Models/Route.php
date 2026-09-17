@@ -96,9 +96,7 @@ class Route extends Collection
 		$firstPoint = &$this->points[0];
 		$lastPoint = end($this->points);
 
-		$this->stats->startedAt = $firstPoint->time;
 		$this->stats->startedAtCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
-		$this->stats->finishedAt = $lastPoint->time;
 		$this->stats->finishedAtCoords = ["lat" => $lastPoint->latitude, "lng" => $lastPoint->longitude];
 		$this->stats->minAltitude = $firstPoint->elevation;
 		$this->stats->minAltitudeCoords = ["lat" => $firstPoint->latitude, "lng" => $firstPoint->longitude];
@@ -111,6 +109,13 @@ class Route extends Collection
 		$this->stats->realDistance = $calculator->getRealDistance();
 
 		for ($p = 0; $p < $pointCount; $p++) {
+			if ($this->points[$p]->time !== null) {
+				if ($this->stats->startedAt === null) {
+					$this->stats->startedAt = $this->points[$p]->time;
+				}
+				$this->stats->finishedAt = $this->points[$p]->time;
+			}
+
 			if ((phpGPX::$IGNORE_ELEVATION_0 === false || $this->points[$p]->elevation > 0) && $this->stats->minAltitude > $this->points[$p]->elevation) {
 				$this->stats->minAltitude = $this->points[$p]->elevation;
 				$this->stats->minAltitudeCoords = ["lat" => $this->points[$p]->latitude, "lng" => $this->points[$p]->longitude];
