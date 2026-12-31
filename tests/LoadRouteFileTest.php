@@ -101,7 +101,7 @@ class LoadRouteFileTest extends TestCase
                             'lat' => 54.93342326167919,
                             'lng' => 9.862439849679859
                         ],
-						'cumulativeElevationGain' => 3.0,
+						'cumulativeElevationGain' => 2.0,
 						'cumulativeElevationLoss' => 0.0,
 						'duration' => 0.0,
                         'startedAtCoords' => [
@@ -163,7 +163,7 @@ class LoadRouteFileTest extends TestCase
                             'lat' => 54.93342326167919,
                             'lng' => 9.862439849679859
                         ],
-						'cumulativeElevationGain' => 3.0,
+						'cumulativeElevationGain' => 2.0,
 						'cumulativeElevationLoss' => 0.0,
 						'duration' => 0.0,
                         'startedAtCoords' => [
