@@ -24,7 +24,7 @@ class ElevationGainLossCalculator
 
 		$pointCount = count($points);
 
-		$lastConsideredElevation = 0;
+		$lastConsideredElevation = null;
 
 		for ($p = 0; $p < $pointCount; $p++) {
 			$curElevation = $points[$p]->elevation;
@@ -39,8 +39,8 @@ class ElevationGainLossCalculator
 				continue;
 			}
 
-			// skip the first point
-			if ($p === 0) {
+			// the first point with a usable elevation is the starting height
+			if ($lastConsideredElevation === null) {
 				$lastConsideredElevation = $curElevation;
 				continue;
 			}
